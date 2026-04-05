@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalkulator Pajak Flask</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <head>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; margin-top: 50px; }
+        .container { border: 1px solid #0c556f; padding: 20px; border-radius: 8px; width: 300px; }
+        input { width: 100%; margin: 10px 0; padding: 8px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #0066ff; color: white; border: none; cursor: pointer; }
+        .result { margin-top: 20px; padding: 10px; background: #f4f4f4; border-left: 5px solid #1c4dd2; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h3>Kalkulator PPh</h3>
+        <form method="POST">
+            <label>Penghasilan Setahun (Rp):</label>
+            <input type="number" name="pendapatan" placeholder="Contoh: 100000000" required>
+            <button type="submit">Hitung Pajak</button>
+        </form>
+
+        {% if pajak is not none %}
+        <div class="result">
+            <p>Penghasilan: <strong>Rp {{ "{:,.0f}".format(pendapatan) }}</strong></p>
+            <p>Estimasi Pajak: <strong>Rp {{ "{:,.0f}".format(pajak) }}</strong></p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
